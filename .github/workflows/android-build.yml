@@ -11,8 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip Project
-        run: unzip -o maamalati-v3.2-complete.zip
+      - name: Unzip Latest Project
+        run: |
+          LATEST_ZIP=$(ls -v maamalati-v*.zip | tail -n 1)
+          echo "Building: $LATEST_ZIP"
+          unzip -o "$LATEST_ZIP"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
